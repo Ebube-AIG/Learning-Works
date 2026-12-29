@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Projects</title>
+</head>
+<body>
+  <p>YouTube Subscribe Button</p>
+  <div>
+    <button
+    class="js-subscribe-button"
+      onclick="subscribe()"
+      >
+      Subscribe</button>
+  </div>
+
+  <p>Rock Paper Scissors</p>
+  <div id="rock-paper-scissors">
+    <a href="Dom_Rock-paper-scissors.html">Click here</a>
+  </div>
+
+  <p>
+    Amazon Shipping Calculator<br>
+    Orders under $40 =+$10 shipping.<br>
+    Orders over $40 = Free shipping.<br>
+    <input placeholder="Cost of order" id="order-cost" onkeydown="
+      keyHandleOfCost(event)
+    ">
+    <button onclick="calculateTotal ()">
+    Calculate</button>
+    <p id="js-total"></p>
+
+  </p>
+
+  <script>
+    function keyHandleOfCost(heldKey) {
+      if (heldKey.key === 'Enter') {
+        calculateTotal();
+      }
+    }
+
+    function calculateTotal () {
+      const orderCost = Number(document.querySelector('#order-cost').value);
+      let totalCost = orderCost;
+      if (orderCost < 40) {
+        totalCost = ((orderCost*100) + 1000)/100;
+      } else {
+        totalCost = orderCost;
+      }
+      document.querySelector('#js-total').innerText = `Total cost: $${totalCost}`;
+    }
+
+    function subscribe() {
+      
+      const buttonElement = document.querySelector('.js-subscribe-button');
+      if (buttonElement.innerText === 'Subscribe') {
+        buttonElement.innerText = 'Subscribed';
+      } else {
+        buttonElement.innerText = 'Subscribe';
+      }
+      
+    }
+
+  </script>
+</body>
+</html>

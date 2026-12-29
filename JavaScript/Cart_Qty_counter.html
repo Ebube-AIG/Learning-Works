@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter with variable</title>
+  </head>
+  <body>
+    <p>Cart Quantity Counter</p>
+    <button 
+      onclick="
+        showCartQty();
+        showQty();
+      ">
+        Show Quantity</button>
+    <button
+      onclick="
+        updateCartQty(+1);
+        showQty();
+      ">
+      Add to Cart
+    </button>
+    <button
+      onclick="
+        updateCartQty(+2);
+        showQty();
+      ">
+      +2
+    </button>
+    <button
+      onclick="
+        updateCartQty(+3);
+        showQty();
+      ">
+      +3
+    </button>
+    <button
+      onclick="
+        updateCartQty(+4);
+        showQty();
+      ">
+      +4
+    </button>
+    <button
+      onclick="
+        updateCartQty(+5);
+        showQty();
+      ">
+      +5
+    </button>
+    <button
+      onclick="
+        updateCartQty(-3);
+        showQty();
+      ">
+        -3
+    </button>
+    <button
+      onclick="
+        updateCartQty(-2);
+        showQty();
+      ">
+      -2
+
+    </button>
+    <button
+      onclick="
+        cartQty = 0;
+        previousQty = 0;
+        lastAddExceeded = false;
+        console.log('Cart was reset');
+        console.log('Cart Quantity:', cartQty);
+        showQty();
+      ">
+      Reset cart
+    </button>
+
+    <p class="js-cart-qty">Cart Quantity: 0</p>
+
+      <script>
+        let cartQty = 0;
+        let previousQty = 0;
+        let lastAddExceeded = false;
+
+        function showQty() {
+          document.querySelector('.js-cart-qty').innerText = `Cart Quantity: ${cartQty}`;
+
+        }
+
+        function updateCartQty(change) {
+          previousQty = cartQty;
+          const attempted = cartQty + change;
+
+          if (attempted > 10) {
+            lastAddExceeded = true;
+            console.log('Cart is full! Attempted:', attempted);
+            cartQty = 10;
+            return console.log('Cart Quantity:', cartQty);
+          } else if (attempted < 0) {
+            lastAddExceeded = false;
+            console.log('Cart is empty!');
+            cartQty = 0;
+            return console.log('Cart Quantity:', cartQty);
+          } else {
+            lastAddExceeded = false;
+            cartQty = attempted;
+            return console.log('Cart Quantity:', cartQty);
+          }
+        }
+
+        function showCartQty() {
+          if (lastAddExceeded) {
+            console.log('Previous quantity before overflow:', previousQty);
+          } else {
+            console.log('Cart Quantity:', cartQty);
+          }
+        }
+
+      </script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Projects</title>
+  <style>
+    body{
+      font-family: Arial;
+      /*padding: 20px;*/
+    }
+    .subscribe-button {
+      background-color: rgb(0, 0, 0);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 30px;
+    }
+    .is-subscribed {
+      background-color: rgb(240, 240, 240);
+      color: black
+    }
+    .cost-input{
+      font-size: 10px;
+      padding: 5px 2px;
+    }
+    .cal-button{
+        background-color: green;
+        border: 0px;
+        color: white;
+        font-size: 10px;
+        padding: 6px 10px;
+        cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <p>YouTube Subscribe Button</p>
+  <div>
+    <button
+    class="js-subscribe-button subscribe-button"
+      onclick="subscribe()"
+      >
+      Subscribe</button>
+  </div>
+
+  <p>Rock Paper Scissors</p>
+  <div id="rock-paper-scissors">
+    <a href="Dom_Rock-paper-scissors.html">Click here</a>
+  </div>
+
+  <p>
+    Amazon Shipping Calculator<br>
+    Orders under $40 =+$10 shipping.<br>
+    Orders over $40 = Free shipping.<br>
+  </p>
+    <input placeholder="Cost of order" class="order-cost cost-input" onkeydown="
+      keyHandleOfCost(event)
+    ">
+    <button class="cal-button" onclick="calculateTotal ()">
+    Calculate</button>
+    <p id="js-total"></p>
+
+
+
+  <script>
+    function keyHandleOfCost(heldKey) {
+      if (heldKey.key === 'Enter') {
+        calculateTotal();
+      }
+    }
+
+    function calculateTotal () {
+      const orderCost = Number(document.querySelector('.order-cost').value);
+      let totalCost = orderCost;
+      if (orderCost < 40) {
+        totalCost = ((orderCost*100) + 1000)/100;
+      } else {
+        totalCost = orderCost;
+      }
+      document.querySelector('#js-total').innerText = `Total cost: $${totalCost}`;
+    }
+
+    function subscribe() {
+      
+      const buttonElement = document.querySelector('.js-subscribe-button');
+      if (buttonElement.innerText === 'Subscribe') {
+        buttonElement.innerText = 'Subscribed';
+        buttonElement.classList.add('is-subscribed');
+      } else {
+        buttonElement.innerText = 'Subscribe';
+        buttonElement.classList.remove('is-subscribed');
+      }
+      
+    }
+
+  </script>
+</body>
+</html>

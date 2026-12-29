@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning</title>
+  <style>
+    #first {
+      color: rgb(255, 255, 255);
+      background-color: brown;
+      border: none;
+    }
+
+    .cart {
+      background-color: yellow;
+    }
+
+    .buy {
+      background-color: orange;
+    }
+
+    /*comment in CSS*/
+  </style>
+</head>
+
+<body>
+
+  
+
+  <button id="first" onclick="
+    alert('Good job!');  
+    ">hey</button>
+  <p>
+    paragraph of
+    <button>
+      hello
+    </button>
+    text
+  </p>
+
+  <script>
+    /*
+      //comments in JS
+      //variables
+      console.log(2+2);
+      console.log('some'+'one');
+      let variable1 = 3;
+      console.log(variable1);
+      let calculation = variable1 * 2;
+      console.log(calculation);
+      console.log(calculation + 5);
+      let result = calculation + 2;
+      console.log(result)
+      
+      let text = 'This is a string';
+      console.log(text);
+
+      variable1 = 5;
+      console.log(variable1); 
+
+      variable1 = variable1 + 2;
+      console.log(variable1);
+      console.log(typeof variable1);
+      //Boolean
+      true;
+      false;
+      console.log(3>5);
+      console.log(3<5);
+      console.log(3*5);
+      console.log(5=='5.00');
+      console.log(5==='5.00');
+      console.log(5!=='5.00');
+      console.log(5!='5.00');
+      //comparison operators have a lower precedence than arithmetic operators
+      console.log(5*2>10);
+
+      //If statements
+      if (true) {
+          console.log("Hello");
+      }
+      if (false) {
+          console.log("Hello");
+      }
+      if (false) {
+          console.log("Hello");
+      } else {
+          console.log("Goodbye");
+      }
+
+      const age = 15
+
+      if (age >= 18) {
+          console.log('You can drive')
+          
+      } else {
+          
+      }
+
+      //Logical operators
+      console.log(true && true);
+      console.log(true && false);
+      console.log(false && false);
+      console.log(true || true);
+      console.log(true || false);
+      console.log(false || false);
+      console.log(!true);
+      console.log(!false);
+      
+
+      //Ternary operator
+      const result = true ? 'Yes' : 'No';
+      console.log(result);
+      const result2 = false ? 'Yes' : 'No';
+      console.log(result2);
+
+      //Goard operator
+      const name = 'John';
+      const greeting = name && `Hello`;
+      console.log(greeting);
+      const name2 = '';
+      const greeting2 = name2 && `Hello`;
+      console.log(greeting2);
+
+      //Default operator
+      const name3 = '';
+      const greeting3 = name3 || `Hello`;
+      console.log(greeting3);
+      const name4 = 'John';
+      const greeting4 = name4 || `Hello`;
+      console.log(greeting4);
+    
+
+      //Functions
+      function greet(name) {
+        console.log(`Hello, ${name}!`);
+      }
+
+    //DOM
+    document.body.innerHTML = '<h1>Hello, World!</h1>';
+    document.title = 'DOM Manipulation';
+    console.log(document.title)
+    console.log(document.body)
+   //Arrays&Loops
+    const myArray = [10, 20, 30];
+    const myArray2 = [1, 2, 3];
+    console.log(myArray);
+    console.log(myArray[0]);
+    console.log(myArray[2]);
+    myArray[0] = 8;
+    console.log(myArray);
+    let i = 0;
+    while (i < myArray.length) {
+      console.log(myArray[i]);
+      i++;
+    }
+    for (let j = 0; j < myArray2.length; j++) {
+      console.log(myArray2[j]);
+    }
+    const array = [1,2,3,4,5]
+    console.log(array.length)
+    */
+
+    const arr = [1,1,5]
+    let sum = 0;
+    for (let i = 0; i < arr.length; i++) {
+      sum += arr[i];
+    }
+    console.log(sum);
+
+    const sumdouble = [];
+    for(let i = 0; i < arr.length; i++) {
+      const sum2 = arr[i]
+      sumdouble.push(sum2 * 2)
+    }
+    console.log(sumdouble)
+  </script>
+
+</body>
+
+</html> 

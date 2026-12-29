@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock,Paper,Scissors</title>
+  </head>
+  <body>
+    <p>Rock, Paper, Scissors</p>
+    <button
+      onclick="
+        playerMove = 'rock';
+        compPlay();
+        playRound(playerMove, compPlay());
+      ">Rock</button>
+
+
+    <button
+      onclick="
+        playerMove = 'paper';
+        compPlay();
+        playRound(playerMove, compPlay());
+      "
+    >Paper</button>
+
+
+    <button
+      onclick="
+        playerMove = 'scissors';
+        compPlay();
+        playRound(playerMove, compPlay());
+      "
+    >Scissors</button>
+
+
+    <p><a href="">Click here</a> to see the final version of the project</p>
+
+    <script>
+      function compPlay() {
+        const compchoice =  Math.random()
+        let compMove = '';
+        if (compchoice > 0 && compchoice <= 1/3) {
+          compMove = 'rock';
+        } else if (compchoice > 1/3 && compchoice <= 2/3) {
+          compMove = 'paper';
+        } else {
+          compMove = 'scissors';
+        }
+        return compMove;
+      }
+
+      function playerMove() {
+
+      }
+
+      function playRound(playermove, compMove) {
+        if (playerMove === compMove) {
+          console.log("It's a tie!");
+        } else if (
+          (playerMove === 'rock' && compMove === 'scissors') ||
+          (playerMove === 'paper' && compMove === 'rock') ||
+          (playerMove === 'scissors' && compMove === 'paper')
+        ) {
+          console.log("You win!");
+        } else {
+          console.log("You lose!");
+        }
+      }
+      
+    </script>
+  </body>
+</html>

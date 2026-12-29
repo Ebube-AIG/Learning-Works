@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignments</title>
+  <link rel="stylesheet" href="/Assignments/CSS/assi1.css">
+</head>
+<body>
+        <button>Click</button>
+      <p></p><button>Augustus</button>
+      <button>rice</button>
+      <p>Hello, world!</p>
+      <p>Today I went to mass.</p>
+      <button class="cart">Add to cart</button><button class="buy">Buy now</button>
+  <p>
+    Adults Plain Cotton T-shirt
+  </p>
+  <p>
+    Price: $7.99
+  </p>
+  <button onclick="alert('Added')" class="cart">
+    Add to cart
+  </button>
+  <button 
+    onclick="
+      console.log('Loading')
+      alert('Purchased')
+    " class="buy">
+    Buy now</button>
+    <br>
+    <button class="js-9a">9a</button>
+    <button class="js-9b">9b</button>
+    <br>
+    <button class="js-heads" 
+      onclick="
+        document.querySelector('.js-display').innerText = 'You chose: heads'
+    ">heads</button>
+    <button class="js-tails" onclick="
+        document.querySelector('.js-display').innerText = 'You chose: tails'
+    ">tails</button>
+    <p class="js-display"></p>
+    <input placeholder="Name" class="js-name" onkeydown="keyHandleOfName(event)">
+    <button
+      onclick="
+        changeText()
+      ">Submit</button>
+    <p class="js-name-display"></p>
+  <script src="/Assignments/JS/assi1.js"></script>
+</body>
+</html>

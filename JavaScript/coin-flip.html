@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coin-Flip</title>
+</head>
+<body>
+  
+
+  <button
+    onclick="
+    let coin = Math.random();
+    let result = coin < 0.5 ? 'Heads' : 'Tails';
+    let guess = 'Heads';
+
+    if (guess === result) {
+    console.log(`You win! ${coin}`);
+    } else {
+      console.log(`You lose! ${coin}`);
+    }
+    ">
+    Flip-coin
+  </button>
+</body>
+</html>

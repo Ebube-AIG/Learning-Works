@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9g</title>
+</head>
+<body>
+  <p>
+    Amazon Shipping Calculator<br>
+    Orders under $40 =+$10 shipping.<br>
+    Orders over $40 = Free shipping.<br>
+    <input placeholder="Cost of order" id="order-cost" onkeydown="
+      keyHandleOfCost(event)
+    ">
+    <button onclick="calculateTotal ()">
+    Calculate</button>
+    <p id="js-total"></p>
+
+    <input placeholder="Type something" onkeyup="document.querySelector('.js-input-display').innerText = this.value">
+    <p class="js-input-display"></p>
+
+    <script>
+      function keyHandleOfCost(heldKey) {
+      if (heldKey.key === 'Enter') {
+        calculateTotal();
+      }
+    }
+
+    function calculateTotal () {
+      const orderCost = Number(document.querySelector('#order-cost').value);
+      let totalCost = orderCost;
+      if (orderCost < 40) {
+        totalCost = ((orderCost * 100) + 1000) / 100;
+      } else {
+        totalCost = orderCost;
+      }
+      document.querySelector('#js-total').innerText = `Total cost: $${totalCost}`;
+    }
+      </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coin-Flip</title>
+</head>
+<body>
+  
+
+  <button
+    onclick="
+    playGame('Heads');
+    ">
+    Heads
+  </button>
+
+  <button
+    onclick="
+    playGame('Tails');
+    ">
+    Tails
+  </button>
+
+  <br>
+
+  <button
+    onclick="
+    localStorage.removeItem('count');
+    location.reload();
+    console.log(`score ${score.wins}, ${score.losses}`);
+    ">
+    Reset Score
+  </button>
+
+  <script>
+
+    const score = JSON.parse(localStorage.getItem("count")) || { wins: 0, losses: 0 };
+    console.log("score:", score);
+
+    function playGame(guess){
+      let coin = Math.random();
+      let result = coin < 0.5 ? 'Heads' : 'Tails';
+
+      if (guess === result) {
+        console.log(`You win! ${coin}`);
+        score.wins++;
+      } else {
+        console.log(`You lose! ${coin}`);
+        score.losses++;
+      }
+      localStorage.setItem("count", JSON.stringify(score));
+      console.log(`Wins: ${score.wins}, Losses: ${score.losses}`);
+    }
+  </script>
+</body>
+</html>

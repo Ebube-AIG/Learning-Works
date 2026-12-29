@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ObjCalculatorAssignment</title>
+</head>
+<body>
+
+  <p class="js-cal-display"></p>
+
+  <p>
+    <button
+        onclick="
+          updateCalculation (1);
+          displayCal();
+        "
+      >
+      1
+    </button>
+    <button
+        onclick="
+          updateCalculation (2);
+          displayCal();
+        "
+      >
+        2
+    </button>
+    <button
+        onclick="
+          updateCalculation (3);
+          displayCal();
+        "
+      >
+        3
+    </button>
+  </p>
+  <p>
+    <button
+      onclick="
+        updateCalculation (4);
+        displayCal();
+      "
+    >
+      4
+    </button>
+    <button
+      onclick="
+        updateCalculation (5);
+        displayCal();
+      "
+    >
+      5
+    </button>
+    <button
+      onclick="
+        updateCalculation (6);
+        displayCal();
+      "
+    >
+      6
+    </button>
+  </p>
+  <p>
+    <button
+      onclick="
+        updateCalculation (7);
+        displayCal();
+      "
+    >
+      7
+    </button>
+    <button
+      onclick="
+        updateCalculation (8);
+        displayCal();
+      "
+    >
+      8
+    </button>
+    <button
+      onclick="
+        updateCalculation (9);
+        displayCal();
+      "
+    >
+      9
+    </button>
+  </p>
+  <p>
+    <button
+      onclick="
+        updateCalculation (0);
+        displayCal();
+      "
+    >
+      0
+    </button>
+    <button
+      onclick="
+        updateCalculation ('+');
+        displayCal();
+      "
+    >
+      +
+    </button>
+    <button
+      onclick="
+        updateCalculation ('-');
+        displayCal();
+      "
+    >
+      -
+    </button>
+  </p>
+  <p>
+    <button
+      onclick="
+        updateCalculation ('*');
+        displayCal();
+      "
+    >
+      *
+    </button>
+    <button
+      onclick="
+        updateCalculation ('/');
+        displayCal();
+      "
+    >
+      /
+    </button>
+    <button
+      onclick="
+        saveResult(calculation);
+        document.querySelector('.js-cal-display').innerText = JSON.parse(localStorage.getItem('calculation result'));
+      "
+    >
+      =
+    </button>
+  </p>
+
+  <button
+    onclick="
+      calculation = calculation.slice(0, -1);
+      console.log(calculation);
+      displayCal();
+    "
+  >
+    Backspace
+  </button>
+  <button
+    onclick="
+      calculation = '';
+      console.log(calculation);
+      saveResult(0);
+      displayCal();
+    "
+  >
+    Clear
+  </button>
+
+  <script>
+    // Calculator logic will go here
+    let calculation = '';
+    function updateCalculation(value) {
+      calculation += `${value}`;
+      console.log(calculation);
+    }
+
+    function saveResult(value) {
+      let result = eval(value);
+      localStorage.setItem('calculation result', JSON.stringify(result));
+      console.log(result);   
+      
+    }
+
+    function displayCal() {
+      document.querySelector('.js-cal-display').innerText = `${calculation}`;
+    }
+
+    console.log(JSON.parse(localStorage.getItem('calculation result')));
+
+  </script>
+</body>
+</html>

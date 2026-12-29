@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ObjCalculatorAssignment</title>
+  <link rel="stylesheet" href="cal.css">
+</head>
+<body>
+
+  <p class="js-cal-display cal-display"></p>
+
+  <p>
+    <button
+      class="black-button button";
+        onclick="
+          updateCalculation (1);
+          displayCal();
+        "
+      >
+      1
+    </button>
+    <button
+      class="black-button button";
+        onclick="
+          updateCalculation (2);
+          displayCal();
+        "
+      >
+        2
+    </button>
+    <button
+      class="black-button button";
+        onclick="
+          updateCalculation (3);
+          displayCal();
+        "
+      >
+        3
+    </button>
+    <button
+      class="yellow-button button";
+      onclick="
+        updateCalculation ('+');
+        displayCal();
+      "
+    >
+      +
+    </button>
+  </p>
+  <p>
+    <button
+      class="black-button button";
+        onclick="
+          updateCalculation (4);
+          displayCal();
+        "
+      >
+      4
+    </button>
+    <button
+      class="black-button button";
+        onclick="
+          updateCalculation (5);
+        displayCal();
+      "
+    >
+      5
+    </button>
+    <button
+      class="black-button button";
+        onclick="
+          updateCalculation (6);
+          displayCal();
+        "
+    >
+      6
+    </button>
+    <button
+      class="yellow-button button";
+      onclick="
+        updateCalculation ('-');
+        displayCal();
+      "
+    >
+      -
+    </button>
+  </p>
+  <p>
+    <button
+      class="black-button button";
+      onclick="
+        updateCalculation (7);
+        displayCal();
+      "
+    >
+      7
+    </button>
+    <button
+      class="black-button button";
+      onclick="
+        updateCalculation (8);
+        displayCal();
+      "
+    >
+      8
+    </button>
+    <button
+      class="black-button button";
+      onclick="
+        updateCalculation (9);
+        displayCal();
+      "
+    >
+      9
+    </button>
+    <button
+      class="yellow-button button";
+      onclick="
+        updateCalculation ('*');
+        displayCal();
+      "
+    >
+      *
+    </button>
+  </p>
+  <p>
+    <button
+      class="black-button button";
+      onclick="
+        updateCalculation (0);
+        displayCal();
+      "
+    >
+      0
+    </button>
+    <button
+      class="black-button button";
+      onclick="
+        updateCalculation ('.');
+        displayCal();
+      "
+    >
+      .
+    </button>
+    <button
+      class="black-button button";
+      onclick="
+        saveResult(calculation);
+        document.querySelector('.js-cal-display').innerText = JSON.parse(localStorage.getItem('calculation result'));
+      "
+    >
+      =
+    </button>
+    <button
+      class="yellow-button button";
+      onclick="
+        updateCalculation ('/');
+        displayCal();
+      "
+    >
+      /
+    </button>
+  </p>
+  <p>
+  <button
+    class="black-button button bck-spc";
+    onclick="
+      calculation = calculation.slice(0, -1);
+      console.log(calculation);
+      displayCal();
+    "
+  >
+    Backspace
+  </button>
+  <button
+    class="black-button button clr";
+    onclick="
+      calculation = '';
+      console.log(calculation);
+      saveResult(0);
+      displayCal();
+    "
+  >
+    Clear
+  </button>
+
+  <script src="cal.js"></script >
+</body>
+</html>

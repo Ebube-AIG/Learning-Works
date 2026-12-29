@@ -1,0 +1,32 @@
+body{
+  background-color: rgb(0, 0, 0);
+}
+.cal-display{
+  background-color: rgb(0, 0, 0);
+  color: white;
+  font-size: 20px;
+  padding: 5px;
+  font-family: arial;
+}
+.button{
+  color: rgb(255, 255, 255);
+  height: 50px;
+  width: 50px;
+  font-size: 25px;
+  padding: 5px;
+  font-family: arial;
+  border: none;
+  border-radius: 50px;
+}
+.black-button{
+  background-color: rgb(51, 51, 51);
+}
+.yellow-button{
+  background-color: rgb(255, 160, 10);
+}
+.bck-spc{
+  width: 150px;
+}
+.clr{
+  width: 100px;
+}

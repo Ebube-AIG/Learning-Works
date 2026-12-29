@@ -1,0 +1,42 @@
+body{
+        background-color: rgb(25, 25, 25);
+        color: white;
+        font-family: Arial;
+      }
+      .title{
+        font-size: 28px;
+        font-weight: bold;
+      }
+      .move_icon{
+        width: 30px;
+        height: 30px;
+        background-color: transparent;
+        padding: 10px;
+        border: 1px solid rgb(255, 255, 255);
+        border-radius: 50px;
+        margin: none;
+      }
+      .move-button{
+        background-color: transparent;
+        border: 0px;
+        cursor: pointer;
+      }
+      .result{
+        font-size: 15px;
+        font-weight: bold;
+      }
+      .played_move_icon{
+        width: 30px;
+        height: 30px;
+        background-color: transparent;
+        padding: 10px;
+        border: none;
+        margin: none;
+      }
+      .reset-button{
+        border: none;
+        padding: 10px 15px;
+        font-weight: lighter;
+        font-size: 15px;
+        cursor: pointer;
+      }
